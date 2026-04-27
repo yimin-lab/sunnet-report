@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>旭聯科技（SUNNET）企業研究報告</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+/* ============================================
+   RESET & VARIABLES
+   ============================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#FAFAF7;
+  --bg-warm:#FFF8F2;
+  --card:#FFFFFF;
+  --primary:#E8541A;
+  --primary-dark:#C9430F;
+  --primary-glow:rgba(232,84,26,0.12);
+  --primary-soft:rgba(232,84,26,0.06);
+  --accent-amber:#F59E0B;
+  --accent-indigo:#6366F1;
+  --accent-emerald:#10B981;
+  --accent-purple:#8B5CF6;
+  --text:#1A1A1A;
+  --text-2:#555555;
+  --text-3:#999999;
+  --border:#E8E8E5;
+  --border-light:#F0F0ED;
+  --shadow-sm:0 1px 3px rgba(0,0,0,0.04),0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md:0 4px 12px rgba(0,0,0,0.05),0 2px 4px rgba(0,0,0,0.04);
+  --shadow-lg:0 12px 40px rgba(0,0,0,0.08),0 4px 12px rgba(0,0,0,0.04);
+  --shadow-xl:0 24px 60px rgba(0,0,0,0.12);
+  --radius:14px;
+  --radius-lg:20px;
+  --content:720px;
+  --wide:1000px;
+  --nav-h:60px;
+  --font-sans:'Noto Sans TC','Inter',-apple-system,sans-serif;
+  --font-mono:'Inter','SF Mono',monospace;
+}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 20px)}
+body{font-family:var(--font-sans);background:var(--bg);color:var(--text);line-height:1.75;font-size:15px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* ============================================
+   PERFORMANCE: Use will-change sparingly,
+   GPU-accelerated transforms only
+   ============================================ */
+
+/* ============================================
+   NAVBAR — Glassmorphism + Scroll Spy
+   ============================================ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  height:var(--nav-h);display:flex;align-items:center;
+  background:rgba(255,255,255,0.82);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(0,0,0,0.06);
+  transition:background 0.3s,box-shadow 0.3s;
+}
+.nav.scrolled{background:rgba(255,255,255,0.95);box-shadow:0 1px 12px rgba(0,0,0,0.06)}
+.nav-inner{max-width:1200px;width:100%;margin:0 auto;padding:0 28px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:var(--font-mono);font-weight:900;font-size:17px;color:var(--primary);letter-spacing:2px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.nav-logo .logo-dot{width:8px;height:8px;border-radius:50%;background:var(--primary);display:inline-block}
+.nav-logo .logo-sub{font-family:var(--font-sans);color:var(--text-2);font-weight:400;font-size:12px;letter-spacing:0}
+
+.nav-links{display:flex;gap:2px;list-style:none}
+.nav-links a{
+  text-decoration:none;color:var(--text-3);font-size:12.5px;font-weight:500;
+  padding:6px 11px;border-radius:8px;white-space:nowrap;
+  transition:all 0.25s ease;position:relative;
+}
+.nav-links a:hover{color:var(--primary);background:var(--primary-soft)}
+.nav-links a.active{color:var(--primary);font-weight:700;background:var(--primary-glow)}
+
+/* Progress bar under nav */
+.scroll-progress{position:fixed;top:var(--nav-h);left:0;height:2px;background:linear-gradient(90deg,var(--primary),#FF7043);z-index:999;transition:width 0.1s linear;width:0}
+
+/* Hamburger */
+.hamburger{display:none;background:none;border:none;cursor:pointer;width:36px;height:36px;border-radius:8px;position:relative;transition:background 0.2s}
+.hamburger:hover{background:var(--primary-soft)}
+.hamburger span{display:block;width:18px;height:1.5px;background:var(--text);position:absolute;left:9px;transition:all 0.3s}
+.hamburger span:nth-child(1){top:11px}
+.hamburger span:nth-child(2){top:17px}
+.hamburger span:nth-child(3){top:23px}
+.hamburger.open span:nth-child(1){transform:rotate(45deg);top:17px}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg);top:17px}
+
+.mobile-menu{
+  display:none;position:fixed;top:var(--nav-h);left:0;right:0;
+  background:rgba(255,255,255,0.96);backdrop-filter:blur(20px);
+  padding:12px;z-index:998;border-bottom:1px solid var(--border);
+  box-shadow:var(--shadow-lg);
+}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:10px 14px;color:var(--text-2);text-decoration:none;font-size:14px;border-radius:10px;transition:all 0.2s}
+.mobile-menu a:hover,.mobile-menu a.active{background:var(--primary-glow);color:var(--primary)}
+
+/* ============================================
+   LAYOUT HELPERS
+   ============================================ */
+main{padding-top:var(--nav-h)}
+.section{padding:64px 24px}
+.container{max-width:var(--content);margin:0 auto}
+.container-wide{max-width:var(--wide);margin:0 auto}
+
+/* ============================================
+   HERO — Rich Visual with CSS Patterns
+   ============================================ */
+.hero{
+  position:relative;overflow:hidden;
+  padding:0 24px;min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:linear-gradient(165deg,#1A0A04 0%,#2D1208 25%,#451A0A 50%,#5C2510 75%,#3A1508 100%);
+  color:white;text-align:center;
+}
+/* Animated gradient orbs */
+.hero::before{
+  content:'';position:absolute;width:600px;height:600px;
+  background:radial-gradient(circle,rgba(232,84,26,0.3) 0%,transparent 70%);
+  top:-100px;right:-150px;border-radius:50%;
+  animation:float 8s ease-in-out infinite;
+}
+.hero::after{
+  content:'';position:absolute;width:400px;height:400px;
+  background:radial-gradient(circle,rgba(245,158,11,0.15) 0%,transparent 70%);
+  bottom:-50px;left:-100px;border-radius:50%;
+  animation:float 10s ease-in-out infinite reverse;
+}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-20px) scale(1.05)}}
+
+/* Grid pattern overlay */
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,black,transparent);
+}
+
+.hero-content{position:relative;z-index:2;max-width:680px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);
+  color:rgba(255,255,255,0.8);font-size:12px;font-weight:500;
+  padding:6px 16px;border-radius:20px;margin-bottom:28px;
+  backdrop-filter:blur(8px);
+}
+.hero-badge .pulse{width:6px;height:6px;border-radius:50%;background:#10B981;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+
+.hero h1{
+  font-size:clamp(42px,8vw,72px);font-weight:900;
+  letter-spacing:6px;line-height:1.1;margin-bottom:4px;
+  background:linear-gradient(135deg,#FFFFFF 0%,#FFD4B8 50%,#FF8A50 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero .hero-en{
+  font-family:var(--font-mono);font-size:clamp(13px,2vw,16px);
+  font-weight:400;color:rgba(255,255,255,0.4);
+  letter-spacing:12px;margin-bottom:28px;text-transform:uppercase;
+}
+.hero .tagline{
+  font-size:clamp(15px,2.2vw,18px);color:rgba(255,255,255,0.65);
+  font-weight:300;margin-bottom:48px;line-height:1.7;
+}
+.hero .tagline strong{color:rgba(255,255,255,0.95);font-weight:600}
+
+/* Metric pills — glass style */
+.metrics-row{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;max-width:640px;margin:0 auto}
+.metric-pill{
+  background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);
+  border-radius:16px;padding:16px 24px;min-width:130px;flex:1;
+  backdrop-filter:blur(10px);
+  transition:transform 0.3s,background 0.3s,border-color 0.3s;
+  cursor:default;
+}
+.metric-pill:hover{
+  transform:translateY(-3px);
+  background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.2);
+}
+.metric-pill .mv{font-family:var(--font-mono);font-size:22px;font-weight:800;color:white;margin-bottom:2px}
+.metric-pill .ml{font-size:11px;color:rgba(255,255,255,0.45);font-weight:400;letter-spacing:0.5px}
+
+/* Scroll indicator */
+.scroll-hint{
+  position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  color:rgba(255,255,255,0.3);font-size:11px;letter-spacing:1px;
+  animation:bobble 2s ease-in-out infinite;
+}
+.scroll-hint .arrow{width:16px;height:16px;border-right:1.5px solid rgba(255,255,255,0.3);border-bottom:1.5px solid rgba(255,255,255,0.3);transform:rotate(45deg)}
+@keyframes bobble{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+
+/* ============================================
+   SUMMARY CARDS — with icon circles & gradients
+   ============================================ */
+.summary-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+  max-width:var(--wide);margin:0 auto;
+}
+.s-card{
+  background:var(--card);border-radius:var(--radius);padding:24px 22px;
+  border:1px solid var(--border);position:relative;overflow:hidden;
+  transition:transform 0.3s cubic-bezier(.23,1,.32,1),box-shadow 0.3s;
+}
+.s-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.s-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--primary),#FF8A50);
+  opacity:0;transition:opacity 0.3s;
+}
+.s-card:hover::before{opacity:1}
+.s-card .s-icon{
+  width:42px;height:42px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;margin-bottom:14px;
+  background:linear-gradient(135deg,var(--primary-glow),rgba(245,158,11,0.08));
+}
+.s-card h3{font-size:15px;font-weight:700;margin-bottom:6px;color:var(--text)}
+.s-card p{font-size:13px;color:var(--text-2);line-height:1.7}
+
+/* ============================================
+   SECTION HEADERS
+   ============================================ */
+.sec-head{margin-bottom:40px}
+.sec-label{
+  font-family:var(--font-mono);font-size:11px;font-weight:700;
+  color:var(--primary);letter-spacing:3px;text-transform:uppercase;
+  margin-bottom:8px;display:flex;align-items:center;gap:8px;
+}
+.sec-label::before{content:'';width:20px;height:1.5px;background:var(--primary);display:inline-block}
+.sec-head h2{font-size:clamp(22px,3.5vw,32px);font-weight:800;color:var(--text);line-height:1.3;margin-bottom:8px}
+.sec-head .sub{font-size:15px;color:var(--text-2);line-height:1.7}
+
+/* Key section accent */
+.key-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  background:linear-gradient(135deg,var(--primary),#FF7043);
+  color:white;font-size:11px;font-weight:700;
+  padding:3px 12px;border-radius:6px;margin-bottom:12px;letter-spacing:0.5px;
+}
+
+/* ============================================
+   PROSE
+   ============================================ */
+.prose p{margin-bottom:20px;line-height:1.85;color:var(--text-2)}
+.prose strong{color:var(--primary);font-weight:600}
+.prose h3{font-size:18px;font-weight:700;margin:32px 0 12px;color:var(--text)}
+
+/* ============================================
+   ALTERNATING TIMELINE
+   ============================================ */
+.tl{position:relative;max-width:800px;margin:32px auto 0;padding:0 20px}
+.tl::before{
+  content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;
+  background:linear-gradient(to bottom,transparent,var(--border) 40px,var(--border) calc(100% - 40px),transparent);
+  transform:translateX(-50%);
+}
+.tl-item{
+  position:relative;width:calc(50% - 28px);margin-bottom:24px;
+  opacity:0;transform:translateY(16px);transition:all 0.5s cubic-bezier(.23,1,.32,1);
+}
+.tl-item.visible{opacity:1;transform:translateY(0)}
+.tl-item:nth-child(odd){margin-left:0;text-align:right;padding-right:0}
+.tl-item:nth-child(even){margin-left:auto;text-align:left;padding-left:0}
+
+.tl-dot{
+  position:absolute;top:16px;width:12px;height:12px;border-radius:50%;
+  background:var(--card);border:2.5px solid var(--primary);z-index:2;
+  transition:transform 0.3s,background 0.3s;
+}
+.tl-item:nth-child(odd) .tl-dot{right:-34px}
+.tl-item:nth-child(even) .tl-dot{left:-34px}
+.tl-item.milestone .tl-dot{background:var(--primary);width:14px;height:14px;border:3px solid var(--primary)}
+.tl-item:nth-child(odd).milestone .tl-dot{right:-35px}
+.tl-item:nth-child(even).milestone .tl-dot{left:-35px}
+
+.tl-card{
+  background:var(--card);border-radius:var(--radius);padding:18px 20px;
+  border:1px solid var(--border);
+  transition:box-shadow 0.3s,border-color 0.3s;
+}
+.tl-item:hover .tl-card{box-shadow:var(--shadow-md);border-color:var(--primary-glow)}
+.tl-item:hover .tl-dot{transform:scale(1.3);background:var(--primary)}
+
+.tl-year{font-family:var(--font-mono);font-size:12px;font-weight:800;color:var(--primary);letter-spacing:1px;margin-bottom:3px}
+.tl-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:3px}
+.tl-desc{font-size:13px;color:var(--text-2);line-height:1.6}
+
+/* Mobile timeline: single column */
+@media(max-width:768px){
+  .tl::before{left:16px}
+  .tl-item{width:100%!important;margin-left:40px!important;text-align:left!important;padding-left:0!important;padding-right:0!important}
+  .tl-item:nth-child(odd) .tl-dot,.tl-item:nth-child(even) .tl-dot{left:-34px!important;right:auto!important}
+  .tl-item.milestone:nth-child(odd) .tl-dot,.tl-item.milestone:nth-child(even) .tl-dot{left:-35px!important;right:auto!important}
+}
+
+/* ============================================
+   PRODUCT CARDS
+   ============================================ */
+.prod-tree{max-width:var(--wide);margin:32px auto 0}
+.prod-cat{margin-bottom:32px}
+.prod-cat-label{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:13px;font-weight:700;color:var(--primary);
+  background:var(--primary-glow);padding:5px 14px;border-radius:8px;margin-bottom:14px;
+}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.prod-card{
+  background:var(--card);border-radius:var(--radius);padding:22px;
+  border:1px solid var(--border);position:relative;overflow:hidden;
+  transition:all 0.3s cubic-bezier(.23,1,.32,1);
+}
+.prod-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:rgba(232,84,26,0.15)}
+.prod-card h4{font-size:15px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.prod-tag{font-size:10px;background:var(--primary);color:white;padding:2px 8px;border-radius:4px;font-weight:700}
+.prod-card p{font-size:13px;color:var(--text-2);line-height:1.7;margin-bottom:6px}
+.prod-target{font-size:12px;color:var(--primary);font-weight:600;opacity:0.8}
+
+/* ============================================
+   QUADRANT
+   ============================================ */
+.chart-wrap{
+  max-width:var(--wide);margin:32px auto 0;
+  background:var(--card);border-radius:var(--radius-lg);
+  padding:28px;border:1px solid var(--border);
+  box-shadow:var(--shadow-sm);
+}
+.chart-wrap h3{font-size:15px;font-weight:700;margin-bottom:20px;color:var(--text);display:flex;align-items:center;gap:8px}
+.chart-wrap h3::before{content:'';width:3px;height:16px;background:var(--primary);border-radius:2px;display:inline-block}
+
+/* ============================================
+   COMPETITOR TABLE
+   ============================================ */
+.table-wrap{
+  max-width:var(--wide);margin:32px auto 0;
+  overflow-x:auto;-webkit-overflow-scrolling:touch;
+  border-radius:var(--radius-lg);border:1px solid var(--border);
+  background:var(--card);box-shadow:var(--shadow-sm);
+}
+.comp-table{width:100%;border-collapse:collapse;font-size:13px;min-width:820px}
+.comp-table thead th{
+  background:linear-gradient(135deg,#1A1A1A,#2D2D2D);
+  color:white;padding:14px 14px;text-align:left;font-weight:600;font-size:12px;
+  position:sticky;top:0;letter-spacing:0.3px;
+}
+.comp-table thead th.hl{background:linear-gradient(135deg,var(--primary-dark),var(--primary))}
+.comp-table tbody td{padding:13px 14px;border-bottom:1px solid var(--border-light);vertical-align:top;line-height:1.6}
+.comp-table tbody tr:last-child td{border-bottom:none}
+.comp-table tbody tr{transition:background 0.2s}
+.comp-table tbody tr:hover{background:var(--primary-soft)}
+.comp-table .hl-col{background:rgba(232,84,26,0.02)}
+.comp-table .dim{font-weight:700;color:var(--text);white-space:nowrap;font-size:12px}
+
+/* Chart grid */
+.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:var(--wide);margin:28px auto 0}
+.chart-grid .chart-wrap{margin:0}
+
+/* ============================================
+   TEAM
+   ============================================ */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;max-width:var(--wide);margin:0 auto}
+.team-card{
+  background:var(--card);border-radius:var(--radius);padding:22px;
+  border:1px solid var(--border);display:flex;gap:16px;align-items:flex-start;
+  transition:all 0.3s;
+}
+.team-card:hover{box-shadow:var(--shadow-md);border-color:rgba(232,84,26,0.15)}
+.team-av{
+  width:48px;height:48px;border-radius:14px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--primary),#FF7043);color:white;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:800;
+}
+.team-info h4{font-size:15px;font-weight:700;margin-bottom:1px}
+.team-role{font-size:12px;color:var(--primary);font-weight:600;margin-bottom:6px}
+.team-info p{font-size:13px;color:var(--text-2);line-height:1.65}
+
+/* ============================================
+   NEWS CARDS
+   ============================================ */
+.news-flow{max-width:var(--content);margin:0 auto}
+.news-yr{font-family:var(--font-mono);font-size:48px;font-weight:900;color:var(--border);margin:40px 0 16px;line-height:1}
+.news-yr:first-child{margin-top:0}
+.news-card{
+  background:var(--card);border-radius:var(--radius);padding:20px 22px;
+  border:1px solid var(--border);margin-bottom:12px;
+  position:relative;overflow:hidden;
+  transition:all 0.3s cubic-bezier(.23,1,.32,1);
+}
+.news-card::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(to bottom,var(--primary),#FF7043);
+  transform:scaleY(0);transform-origin:top;transition:transform 0.3s;
+}
+.news-card:hover{box-shadow:var(--shadow-md);border-color:rgba(232,84,26,0.12)}
+.news-card:hover::before{transform:scaleY(1)}
+.news-date{font-family:var(--font-mono);font-size:11px;color:var(--primary);font-weight:700;margin-bottom:4px;letter-spacing:0.5px}
+.news-card h4{font-size:14px;font-weight:700;margin-bottom:6px}
+.news-card p{font-size:13px;color:var(--text-2);line-height:1.65}
+
+/* ============================================
+   TAG CLOUD
+   ============================================ */
+.tag-cloud{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:20px 0}
+.tag{
+  padding:7px 16px;border-radius:20px;font-size:13px;font-weight:500;
+  background:var(--card);border:1px solid var(--border);color:var(--text-2);
+  transition:all 0.25s;cursor:default;
+}
+.tag:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-1px)}
+.tag.hl{background:var(--primary-glow);color:var(--primary);border-color:transparent;font-weight:700}
+.tag.lg{font-size:15px;padding:8px 20px}
+
+/* ============================================
+   CHECKLIST
+   ============================================ */
+.checklist{max-width:var(--content);margin:0 auto}
+.ck-sec{margin-bottom:28px}
+.ck-sec h4{font-size:14px;font-weight:700;color:var(--primary);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border-light)}
+.ck-item{
+  display:flex;align-items:flex-start;gap:10px;padding:8px 12px;
+  font-size:13px;line-height:1.65;color:var(--text-2);
+  border-radius:8px;transition:background 0.2s;cursor:pointer;
+}
+.ck-item:hover{background:var(--primary-soft)}
+.ck-item input[type="checkbox"]{margin-top:3px;accent-color:var(--primary);width:15px;height:15px;flex-shrink:0;cursor:pointer}
+
+/* ============================================
+   SOURCES
+   ============================================ */
+.src-sec{margin-bottom:24px}
+.src-sec h4{font-size:13px;font-weight:700;color:var(--text);margin-bottom:6px}
+.src-item{font-size:12px;color:var(--text-3);line-height:1.7;padding:3px 0}
+.src-item a{color:var(--primary);text-decoration:none;font-weight:500}
+.src-item a:hover{text-decoration:underline}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+footer{text-align:center;padding:32px 24px;font-size:12px;color:var(--text-3);border-top:1px solid var(--border-light);background:var(--card)}
+
+/* ============================================
+   FADE IN (using translate3d for GPU)
+   ============================================ */
+.fi{opacity:0;transform:translate3d(0,20px,0);transition:opacity 0.5s ease,transform 0.5s cubic-bezier(.23,1,.32,1)}
+.fi.visible{opacity:1;transform:translate3d(0,0,0)}
+/* Stagger children */
+.fi-stagger .fi:nth-child(1){transition-delay:0s}
+.fi-stagger .fi:nth-child(2){transition-delay:0.06s}
+.fi-stagger .fi:nth-child(3){transition-delay:0.12s}
+.fi-stagger .fi:nth-child(4){transition-delay:0.18s}
+.fi-stagger .fi:nth-child(5){transition-delay:0.24s}
+.fi-stagger .fi:nth-child(6){transition-delay:0.3s}
+
+/* Alternating section backgrounds */
+.sec-alt{background:var(--bg-warm)}
+.sec-white{background:var(--card)}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media(max-width:1024px){
+  .chart-grid{grid-template-columns:1fr}
+  .summary-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .hamburger{display:block}
+  .section{padding:40px 16px}
+  .hero{min-height:100svh;padding:0 16px}
+  .metrics-row{gap:8px}
+  .metric-pill{min-width:0;padding:12px 16px}
+  .metric-pill .mv{font-size:18px}
+  .summary-grid{grid-template-columns:1fr}
+  .prod-grid{grid-template-columns:1fr}
+  .team-grid{grid-template-columns:1fr}
+  .chart-grid{grid-template-columns:1fr}
+  .chart-wrap{padding:18px}
+  .team-card{flex-direction:column}
+  .hero h1{letter-spacing:3px}
+}
+
+/* ============================================
+   SVG TREE (product architecture)
+   ============================================ */
+.svg-tree-wrap{
+  background:var(--bg);border-radius:var(--radius-lg);padding:28px;
+  overflow-x:auto;margin-bottom:32px;
+}
+</style>
+</head>
+<body>
+
+<!-- ====== NAVBAR ====== -->
+<nav class="nav" id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <span class="logo-dot"></span>SUNNET
+      <span class="logo-sub">旭聯科技</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#summary" data-sec="summary">摘要</a></li>
+      <li><a href="#history" data-sec="history">沿革</a></li>
+      <li><a href="#products" data-sec="products">產品</a></li>
+      <li><a href="#market" data-sec="market">市場</a></li>
+      <li><a href="#competitors" data-sec="competitors">競品</a></li>
+      <li><a href="#team" data-sec="team">團隊</a></li>
+      <li><a href="#finance" data-sec="finance">財務</a></li>
+      <li><a href="#news" data-sec="news">動態</a></li>
+      <li><a href="#culture" data-sec="culture">文化</a></li>
+      <li><a href="#interview" data-sec="interview">面試</a></li>
+      <li><a href="#sources" data-sec="sources">來源</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="選單"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#summary">快速摘要</a><a href="#history">發展沿革</a><a href="#products">產品服務</a>
+  <a href="#market">市場定位</a><a href="#competitors">競品比較</a><a href="#team">經營團隊</a>
+  <a href="#finance">財務概況</a><a href="#news">近期動態</a><a href="#culture">企業文化</a>
+  <a href="#interview">面試準備</a><a href="#sources">資料來源</a>
+</div>
+
+<main>
+
+<!-- ====== HERO ====== -->
+<section class="hero" id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="pulse"></span>企業研究報告 ── 面試準備</div>
+    <h1>旭聯科技</h1>
+    <div class="hero-en">SUNNET TECHNOLOGY</div>
+    <p class="tagline"><strong>台灣最大 AI 人才培育平台提供者</strong><br>深耕教育科技與人力資源發展近 30 年｜400+ 企業客戶｜360 萬使用者</p>
+    <div class="metrics-row">
+      <div class="metric-pill"><div class="mv">1996</div><div class="ml">成立年份</div></div>
+      <div class="metric-pill"><div class="mv">~150</div><div class="ml">員工人數</div></div>
+      <div class="metric-pill"><div class="mv">9,017 萬</div><div class="ml">資本額 NTD</div></div>
+      <div class="metric-pill"><div class="mv">未上市櫃</div><div class="ml">非公開發行</div></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>SCROLL</span><div class="arrow"></div></div>
+</section>
+
+<!-- ====== SUMMARY CARDS ====== -->
+<section class="section" id="summary">
+  <div class="container">
+    <div class="sec-head fi">
+      <div class="sec-label">OVERVIEW</div>
+      <h2>30 秒掌握旭聯全貌</h2>
+      <p class="sub">面試出發前最後掃一眼的關鍵重點</p>
+    </div>
+  </div>
+  <div class="summary-grid fi-stagger">
+    <div class="s-card fi">
+      <div class="s-icon">&#127979;</div>
+      <h3>近 30 年教育科技老兵</h3>
+      <p>1996 年以「網路同學會」起家，經歷網路泡沫轉型深耕企業數位學習，三地辦公室（台北、台南、高雄）。</p>
+    </div>
+    <div class="s-card fi">
+      <div class="s-icon">&#127942;</div>
+      <h3>台灣企業 LMS 市佔第一</h3>
+      <p>400+ 企業客戶、360 萬使用者。涵蓋 95% 中央政府數位學習平台，大學市佔率曾達 80%。</p>
+    </div>
+    <div class="s-card fi">
+      <div class="s-icon">&#129302;</div>
+      <h3>全力押注 AI 轉型</h3>
+      <p>2024 年發表 X.UMI，2025 年一口氣推出六大 AI 雲端平台，從傳統 LMS 蛻變為 AI 教育科技平台。</p>
+    </div>
+    <div class="s-card fi">
+      <div class="s-icon">&#9729;&#65039;</div>
+      <h3>SaaS 訂閱制搶攻中小企業</h3>
+      <p>Boss View 雲端商城鎖定台灣 196 萬家中小企業與 4,000+ 所 K-12 學校，大幅降低導入門檻。</p>
+    </div>
+    <div class="s-card fi">
+      <div class="s-icon">&#127758;</div>
+      <h3>放眼國際市場</h3>
+      <p>與日本富士通 FLM 合作，持續參展 ATD 國際年會，規劃多語言版本進軍東南亞、日韓及北美。</p>
+    </div>
+    <div class="s-card fi">
+      <div class="s-icon">&#128161;</div>
+      <h3>一句話記憶點</h3>
+      <p>「台灣唯一拿過 Brandon Hall 國際獎的企業培訓平台廠商，正用 AI 重新定義教育科技。」</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== HISTORY ====== -->
+<section class="section sec-white" id="history">
+  <div class="container">
+    <div class="sec-head fi">
+      <div class="key-badge">&#11088; 重點章節</div>
+      <div class="sec-label">CHAPTER 02</div>
+      <h2>公司簡介與發展沿革</h2>
+      <p class="sub">從網路同學會到 AI 教育科技平台的 30 年蛻變</p>
+    </div>
+    <div class="prose fi">
+      <p>旭聯科技股份有限公司（SunNet Technology Co., Ltd.）成立於 1996 年，由創辦人黃旭宏在網際網路第一波浪潮中創立。公司最初以「網路同學會」社交平台起家，概念類似後來的 Facebook，會員數一度逼近百萬人。</p>
+      <p>2000 年全球網路泡沫破裂，黃旭宏深刻反思後認識到<strong>「科技革新始終存在，只有找到真正需求的落地應用，企業才可能實現長久的價值」</strong>，決定將公司從社交平台轉向數位學習與教育科技。這個關鍵轉型奠定了旭聯接下來二十多年的發展基石。</p>
+      <p>此後旭聯逐步扎根 eHRD（人力資源發展）與 eLearning（數位學習）市場，為近百所大專院校建置系統，大學市佔率一度達 80%。集團旗下包含旭聯科技、樂學網科技、旭聯資安（Sun-Net Cyber）、思達創旭等子公司。2024 年起正式啟動 AI 生態系戰略，2025 年一次發表六大 AI 雲端平台並推動訂閱制轉型。</p>
+    </div>
+  </div>
+
+  <!-- 左右交錯時間軸 -->
+  <div class="tl" id="timeline">
+    <div class="tl-item milestone">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-year">1996</div>
+        <div class="tl-title">創業起步</div>
+        <div class="tl-desc">黃旭宏創立旭聯科技，以「網路同學會」起家，會員逼近百萬</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-year">1998</div>
+        <div class="tl-title">台灣首個社群入口網站</div>
+        <div class="tl-desc">推出台灣首個社群入口網站，奠定網路服務基礎</div>
+      </div>
+    </div>
+    <div class="tl-item milestone">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-year">2000</div>
+        <div class="tl-title">網路泡沫 — 關鍵轉型</div>
+        <div class="tl-desc">全球泡沫破裂，決定從社交平台轉向數位學習與教育科技</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-year">2000s</div>
+        <div class="tl-title">深耕數位學習</div>
+        <div class="tl-desc">扎根 eHRD 與 eLearning，服務近百所大專院校，大學市佔 80%</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-year">2003</div>
+        <div class="tl-title">成立樂學網 LearnBank</div>
+        <div class="tl-desc">台灣首家線上學習平台，進軍 B2C 數位補教市場</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-year">2013</div>
+        <div class="tl-title">成立思達創旭</div>
+        <div class="tl-desc">台灣首個數學創意思考品牌，拓展 K-12 教育創新</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-year">—</div>
+        <div class="tl-title">國際合作里程碑</div>
+        <div class="tl-desc">技術獲日本富士通學習媒體 (FLM) 青睞，展開 SaaS 合作</div>
+      </div>
+    </div>
+    <div class="tl-item milestone">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-year">2020</div>
+        <div class="tl-title">事業群劃分 &amp; 成立資安公司</div>
+        <div class="tl-desc">成立旭聯資安，跨足資安。累積 269 萬用戶、400 家企業客戶</div>
+      </div>
+    </div>
+    <div class="tl-item milestone">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-year">2024</div>
+        <div class="tl-title">AI 生態系正式啟動</div>
+        <div class="tl-desc">發表 X.UMI AI 數位學習系統，獲 HolonIQ 評選台灣頂尖廠商</div>
+      </div>
+    </div>
+    <div class="tl-item milestone">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-year">2025</div>
+        <div class="tl-title">六大 AI 雲端平台 &amp; 訂閱制</div>
+        <div class="tl-desc">一次發表六大平台，推出 Boss View 商城，規劃進軍國際市場</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="tl-year">2026</div>
+        <div class="tl-title">持續擴張</div>
+        <div class="tl-desc">得標新北市數位樂學網維運案，持續招募新血</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PRODUCTS ====== -->
+<section class="section sec-alt" id="products">
+  <div class="container">
+    <div class="sec-head fi">
+      <div class="key-badge">&#11088; 重點章節</div>
+      <div class="sec-label">CHAPTER 03</div>
+      <h2>核心產品與服務</h2>
+      <p class="sub">三大產品線 — eHRD 人力資源 × 數位學習 × AI 應用</p>
+    </div>
+  </div>
+
+  <!-- SVG Product Tree -->
+  <div class="container-wide fi">
+    <div class="svg-tree-wrap">
+      <svg viewBox="0 0 900 240" style="width:100%;max-width:900px;margin:0 auto;display:block" xmlns="http://www.w3.org/2000/svg">
+        <rect x="340" y="10" width="220" height="44" rx="22" fill="#E8541A"/>
+        <text x="450" y="38" text-anchor="middle" fill="white" font-size="14" font-weight="bold" font-family="Noto Sans TC,sans-serif">旭聯科技產品生態系</text>
+        <line x1="400" y1="54" x2="140" y2="100" stroke="#E8E8E5" stroke-width="2"/>
+        <line x1="450" y1="54" x2="450" y2="100" stroke="#E8E8E5" stroke-width="2"/>
+        <line x1="500" y1="54" x2="760" y2="100" stroke="#E8E8E5" stroke-width="2"/>
+        <rect x="40" y="100" width="200" height="36" rx="18" fill="rgba(232,84,26,0.1)"/>
+        <text x="140" y="124" text-anchor="middle" fill="#E8541A" font-size="13" font-weight="bold" font-family="Noto Sans TC,sans-serif">eHRD 人才發展</text>
+        <line x1="100" y1="136" x2="80" y2="170" stroke="#E8E8E5" stroke-width="1.5"/>
+        <line x1="180" y1="136" x2="200" y2="170" stroke="#E8E8E5" stroke-width="1.5"/>
+        <rect x="10" y="170" width="140" height="30" rx="8" fill="white" stroke="#E8E8E5"/>
+        <text x="80" y="190" text-anchor="middle" fill="#1A1A1A" font-size="11" font-family="Noto Sans TC,sans-serif">Asiabase eHRD</text>
+        <rect x="165" y="170" width="120" height="30" rx="8" fill="white" stroke="#E8E8E5"/>
+        <text x="225" y="190" text-anchor="middle" fill="#1A1A1A" font-size="11" font-family="Noto Sans TC,sans-serif">培訓大師 CTMS</text>
+        <rect x="350" y="100" width="200" height="36" rx="18" fill="rgba(232,84,26,0.1)"/>
+        <text x="450" y="124" text-anchor="middle" fill="#E8541A" font-size="13" font-weight="bold" font-family="Noto Sans TC,sans-serif">數位學習平台</text>
+        <line x1="420" y1="136" x2="400" y2="170" stroke="#E8E8E5" stroke-width="1.5"/>
+        <line x1="480" y1="136" x2="510" y2="170" stroke="#E8E8E5" stroke-width="1.5"/>
+        <rect x="320" y="170" width="160" height="30" rx="8" fill="white" stroke="#E8E8E5"/>
+        <text x="400" y="190" text-anchor="middle" fill="#1A1A1A" font-size="11" font-family="Noto Sans TC,sans-serif">智慧大師 Wisdom Master</text>
+        <rect x="498" y="170" width="100" height="30" rx="8" fill="white" stroke="#E8E8E5"/>
+        <text x="548" y="190" text-anchor="middle" fill="#1A1A1A" font-size="11" font-family="Noto Sans TC,sans-serif">樂學網</text>
+        <rect x="660" y="100" width="200" height="36" rx="18" fill="rgba(232,84,26,0.1)"/>
+        <text x="760" y="124" text-anchor="middle" fill="#E8541A" font-size="13" font-weight="bold" font-family="Noto Sans TC,sans-serif">AI 新世代應用</text>
+        <line x1="720" y1="136" x2="670" y2="170" stroke="#E8E8E5" stroke-width="1.5"/>
+        <line x1="760" y1="136" x2="760" y2="170" stroke="#E8E8E5" stroke-width="1.5"/>
+        <line x1="800" y1="136" x2="850" y2="170" stroke="#E8E8E5" stroke-width="1.5"/>
+        <rect x="610" y="170" width="110" height="30" rx="8" fill="white" stroke="#E8E8E5"/>
+        <text x="665" y="190" text-anchor="middle" fill="#1A1A1A" font-size="11" font-family="Noto Sans TC,sans-serif">X.UMI / Light</text>
+        <rect x="735" y="170" width="55" height="30" rx="8" fill="white" stroke="#E8E8E5"/>
+        <text x="762" y="190" text-anchor="middle" fill="#1A1A1A" font-size="10" font-family="Noto Sans TC,sans-serif">W11M</text>
+        <rect x="800" y="170" width="95" height="30" rx="8" fill="white" stroke="#E8E8E5"/>
+        <text x="847" y="190" text-anchor="middle" fill="#1A1A1A" font-size="10" font-family="Noto Sans TC,sans-serif">BOSSVIEW.AI</text>
+        <line x1="760" y1="200" x2="760" y2="218" stroke="#E8E8E5" stroke-width="1.5"/>
+        <rect x="680" y="210" width="160" height="26" rx="6" fill="white" stroke="#E8E8E5"/>
+        <text x="760" y="228" text-anchor="middle" fill="#999" font-size="10" font-family="Noto Sans TC,sans-serif">TAN-JI / 教育家 / 學樂系統</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Product Detail Cards -->
+  <div class="prod-tree fi">
+    <div class="prod-cat">
+      <div class="prod-cat-label">&#128188; eHRD 人才發展系統</div>
+      <div class="prod-grid">
+        <div class="prod-card">
+          <h4>Asiabase eHRD <span class="prod-tag">旗艦</span></h4>
+          <p>中大型企業全方位人力資源發展系統：即時見解、技能差距分析、智能學習路線圖。涵蓋 95% 中央政府數位學習平台。</p>
+          <div class="prod-target">&#127919; 中大型企業、政府機關</div>
+        </div>
+        <div class="prod-card">
+          <h4>培訓大師 CTMS</h4>
+          <p>企業訓練管理系統，整合課程管理、報名、學習追蹤。搭配行動學習 App。</p>
+          <div class="prod-target">&#127919; 各規模企業 HR 部門</div>
+        </div>
+      </div>
+    </div>
+    <div class="prod-cat">
+      <div class="prod-cat-label">&#128218; 數位學習平台</div>
+      <div class="prod-grid">
+        <div class="prod-card">
+          <h4>智慧大師 Wisdom Master</h4>
+          <p>面向大專院校的數位學習平台，為近百所高等院校提供系統建置，搭配行動端 App。</p>
+          <div class="prod-target">&#127919; 大專院校</div>
+        </div>
+        <div class="prod-card">
+          <h4>樂學網 LearnBank</h4>
+          <p>台灣首家線上學習平台，B2C 數位補教市場品牌。</p>
+          <div class="prod-target">&#127919; 學生、自學者 (B2C)</div>
+        </div>
+      </div>
+    </div>
+    <div class="prod-cat">
+      <div class="prod-cat-label">&#129302; AI 新世代應用（2024–2025）</div>
+      <div class="prod-grid">
+        <div class="prod-card">
+          <h4>X.UMI <span class="prod-tag">AI 旗艦</span></h4>
+          <p>結合 AI 生成技術的智能教學平台：自動字幕、AI 聊天室、重點摘要、AI 批卷出題。調適式架構可擴展至上萬人。</p>
+          <div class="prod-target">&#127919; 中大型企業、教育機構</div>
+        </div>
+        <div class="prod-card">
+          <h4>X.UMI Light</h4>
+          <p>「教與學的 AI 加速器」，整合影音轉譯、智能出題、學習計畫書與刷題循環。</p>
+          <div class="prod-target">&#127919; 教師、中小型教育機構</div>
+        </div>
+        <div class="prod-card">
+          <h4>BOSSVIEW.AI 雲端商城</h4>
+          <p>中小企業訂閱制平台，「像在 iPhone 下載 APP 一樣簡單」。班級管理、排班打卡、員工心情管理。</p>
+          <div class="prod-target">&#127919; 196 萬中小企業、4,000+ K-12</div>
+        </div>
+        <div class="prod-card">
+          <h4>W11M 向日誌</h4>
+          <p>日常書寫與情緒紀錄 AI 工具，連結學習動機與心理支持。</p>
+          <div class="prod-target">&#127919; 師生、管理者、家長</div>
+        </div>
+        <div class="prod-card">
+          <h4>TAN-JI 排班管理</h4>
+          <p>智慧排班打卡工具，解決日常行政需求。</p>
+          <div class="prod-target">&#127919; 各類組織行政單位</div>
+        </div>
+        <div class="prod-card">
+          <h4>學樂系統 &amp; 教育家</h4>
+          <p>線上教學課程銷售平台 + 教育管理輔助工具。</p>
+          <div class="prod-target">&#127919; 補習班、教育行政</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== MARKET ====== -->
+<section class="section" id="market">
+  <div class="container">
+    <div class="sec-head fi">
+      <div class="sec-label">CHAPTER 04</div>
+      <h2>市場定位與目標客群</h2>
+      <p class="sub">從政府、大企業到中小企業與 K-12 的全面佈局</p>
+    </div>
+    <div class="prose fi">
+      <p>旭聯定位為<strong>「台灣最大人才培育平台提供者」</strong>與<strong>「AI 人才發展平台」</strong>，是國內 eHRD 人才管理與企業數位學習第一品牌。HolonIQ 評選為台灣智慧教育科技頂尖廠商。</p>
+      <h3>核心客群</h3>
+      <p>政府與公營機構（七成以上公營機關、95% 中央政府平台）、大型企業（聯發科、國泰金控、友達等 400+ 客戶）、大專院校（近百所、市佔曾達 80%），以及近年積極拓展的中小企業（Boss View 訂閱制）與 K-12 學校市場。國際方面，與日本 FLM 合作，持續參展 ATD 國際年會，規劃多語言版本進軍東南亞、日韓及北美。</p>
+    </div>
+  </div>
+  <div class="chart-wrap fi" style="max-width:680px;margin:28px auto">
+    <h3>市場定位象限圖</h3>
+    <div style="height:360px"><canvas id="quadrantChart"></canvas></div>
+  </div>
+</section>
+
+<!-- ====== COMPETITORS ====== -->
+<section class="section sec-white" id="competitors">
+  <div class="container">
+    <div class="sec-head fi">
+      <div class="sec-label">CHAPTER 05</div>
+      <h2>競品比較</h2>
+      <p class="sub">台灣 EdTech / 企業數位學習市場五大參與者</p>
+    </div>
+  </div>
+
+  <div class="table-wrap fi">
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th style="min-width:90px">維度</th>
+          <th class="hl" style="min-width:150px">旭聯科技</th>
+          <th style="min-width:140px">緯育 TibaMe</th>
+          <th style="min-width:130px">叡揚資訊</th>
+          <th style="min-width:120px">巨匠電腦</th>
+          <th style="min-width:130px">104 企業大師</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="dim">成立</td><td class="hl-col"><strong>1996</strong></td><td>2015（緯創投資）</td><td>1987</td><td>1991</td><td>2001（104）</td></tr>
+        <tr><td class="dim">規模</td><td class="hl-col">~150 人，三地辦公</td><td>中型，緯創集團</td><td>上櫃 6752，~500 人</td><td>全台 39 家分校</td><td>上市公司</td></tr>
+        <tr><td class="dim">核心產品</td><td class="hl-col">eHRD 平台<br>X.UMI AI 系統<br>Boss View 商城</td><td>TibaMe 平台<br>企業版 B2B<br>AI 導入顧問</td><td>Vitals ESP 知識管理<br>GenAI 模組<br>Radar 人資</td><td>實體培訓<br>線上直播<br>企業包班</td><td>企業大師人資<br>LMS 600 堂<br>HR Max</td></tr>
+        <tr><td class="dim">客群</td><td class="hl-col"><strong>B2B</strong>：政府、金融、製造</td><td>B2B + B2C</td><td>B2B：政府、金融</td><td>B2C 為主</td><td>中小企業 &lt;200人</td></tr>
+        <tr><td class="dim">AI 深度</td><td class="hl-col"><strong>深</strong> — X.UMI 全面整合</td><td>中 — AI 教學助理</td><td>中 — GenAI/RAG</td><td>低 — 教 AI 課程</td><td>低 — 基礎 LMS</td></tr>
+        <tr><td class="dim">核心優勢</td><td class="hl-col">LMS 市佔 #1<br>Brandon Hall 獎<br>彈性部署</td><td>緯創資源<br>最大 AI 學習平台</td><td>知識管理龍頭<br>上櫃透明</td><td>品牌知名度<br>實體通路</td><td>免費 LMS<br>人才庫整合</td></tr>
+        <tr><td class="dim">劣勢</td><td class="hl-col">品牌偏 B2B<br>國際化待強化</td><td>LMS 不如老牌<br>依賴母公司</td><td>非學習專業</td><td>數位轉型慢<br>B2B 弱</td><td>功能陽春<br>AI 落後</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="chart-grid fi">
+    <div class="chart-wrap">
+      <h3>多維度競爭力雷達圖</h3>
+      <div style="height:320px"><canvas id="radarChart"></canvas></div>
+    </div>
+    <div class="chart-wrap">
+      <h3>AI 應用深度比較</h3>
+      <div style="height:320px"><canvas id="barChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="container fi" style="margin-top:36px">
+    <div class="prose">
+      <h3>旭聯的差異化優勢</h3>
+      <p>四重護城河：近 30 年 eHRD 先行者優勢、LMS 市佔率第一的規模效應、On-premise / 雲端彈性部署滿足高資安客戶、AI 深度整合至核心產品（非僅「教 AI」）。這些優勢形成其他競品難以同時複製的差異化定位。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== TEAM ====== -->
+<section class="section" id="team">
+  <div class="container">
+    <div class="sec-head fi">
+      <div class="sec-label">CHAPTER 06</div>
+      <h2>經營團隊</h2>
+      <p class="sub">核心價值：創新、敏捷與感恩</p>
+    </div>
+  </div>
+  <div class="team-grid fi">
+    <div class="team-card">
+      <div class="team-av">黃</div>
+      <div class="team-info">
+        <h4>黃旭宏</h4>
+        <div class="team-role">創辦人暨集團執行長 CEO</div>
+        <p>1996 年網路浪潮創業者。經歷泡沫後帶領轉型教育科技。「科技革新始終存在，只有落地應用才能創造長久價值。」</p>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-av">黃</div>
+      <div class="team-info">
+        <h4>黃淑鈴</h4>
+        <div class="team-role">董事長 Chairperson</div>
+        <p>現任董事長，負責公司整體治理與策略方向。</p>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-av">洪</div>
+      <div class="team-info">
+        <h4>洪貫中</h4>
+        <div class="team-role">集團研發處副總經理</div>
+        <p>2025 CEO 峰會主講人，分享生成式 AI 時代教育科技未來趨勢。</p>
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-av">邱</div>
+      <div class="team-info">
+        <h4>邱月香</h4>
+        <div class="team-role">旭聯資安共同創辦人</div>
+        <p>前 WITSA 主席，與黃旭宏共同創立旭聯資安 Sun-Net Cyber。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FINANCE ====== -->
+<section class="section sec-white" id="finance">
+  <div class="container">
+    <div class="sec-head fi">
+      <div class="sec-label">CHAPTER 07</div>
+      <h2>財務概況</h2>
+      <p class="sub">未上市櫃公司 — 以定性分析替代財報數據</p>
+    </div>
+    <div class="prose fi">
+      <p>資本額約 9,017 萬元，400+ 企業客戶，360 萬使用者，平均月薪約 39K。雖無公開財報，但持續投入六大 AI 平台研發、推動 SaaS 訂閱制轉型（從專案收入轉向經常性收入）、持續得標政府標案、成立資安子公司，顯示經營穩健且有餘力多角化。</p>
+    </div>
+  </div>
+  <div class="chart-wrap fi" style="max-width:680px;margin:28px auto">
+    <h3>營收模式轉型趨勢（示意）</h3>
+    <div style="height:280px"><canvas id="revenueChart"></canvas></div>
+    <p style="font-size:11px;color:var(--text-3);margin-top:10px;text-align:center">※ 基於公開資訊的趨勢推估示意，非實際財務數據</p>
+  </div>
+</section>
+
+<!-- ====== NEWS ====== -->
+<section class="section sec-alt" id="news">
+  <div class="container">
+    <div class="sec-head fi">
+      <div class="key-badge">&#11088; 重點章節</div>
+      <div class="sec-label">CHAPTER 08</div>
+      <h2>近期動態（2024–2026）</h2>
+      <p class="sub">AI 轉型加速、國際參展、訂閱制商業模式革新</p>
+    </div>
+    <div class="news-flow fi">
+      <div class="news-yr">2026</div>
+      <div class="news-card"><div class="news-date">2026.01</div><h4>政府標案持續得標</h4><p>得標「115 年新北市數位樂學網維運委外服務案」，持續執行原住民族語言資料庫系統維運。104 頁面持續徵才。</p></div>
+
+      <div class="news-yr">2025</div>
+      <div class="news-card"><div class="news-date">2025.12</div><h4>CEO 峰會</h4><p>匯聚產官學領袖，洪貫中副總分享生成式 AI 教育科技趨勢。</p></div>
+      <div class="news-card"><div class="news-date">2025.11</div><h4>六大 AI 雲端平台一次發布</h4><p>「AI × 學習 × 管理全新體驗」展銷會，發表 W11M、X.UMI Light、學樂、教育家、TAN-JI、BOSSVIEW.AI。</p></div>
+      <div class="news-card"><div class="news-date">2025.11</div><h4>Boss View 雲端商城 &amp; 訂閱制</h4><p>以訂閱制取代百萬級專案建置，商業周刊專題報導此策略轉型。</p></div>
+      <div class="news-card"><div class="news-date">2025.08</div><h4>2025 數位應用週參展</h4><p>「AI 臺灣 創新無限」主題，展出 AI 智慧學習解決方案。</p></div>
+      <div class="news-card"><div class="news-date">2025.05</div><h4>ATD 2025 國際大會</h4><p>赴美參加全球最具影響力人才發展年度活動，展示 AI 學習平台國際競爭力。</p></div>
+      <div class="news-card"><div class="news-date">2025</div><h4>國際市場擴展規劃</h4><p>多語言版本 + 線上金流，規劃進軍東南亞、日本、韓國、美國、加拿大。</p></div>
+
+      <div class="news-yr">2024</div>
+      <div class="news-card"><div class="news-date">2024.10</div><h4>ATD 亞太年會參展</h4><p>上海「ATD 亞太論壇 — 人才發展推動組織轉變」，分享數位轉型趨勢。</p></div>
+      <div class="news-card"><div class="news-date">2024</div><h4>X.UMI AI 系統正式發表</h4><p>結合生成式 AI 的全新學習系統，經濟日報、東森新聞、TechNice 多家媒體報導。</p></div>
+      <div class="news-card"><div class="news-date">2024</div><h4>HolonIQ 國際評選肯定</h4><p>獲評台灣「Learning Management & Analytics」類別頂尖廠商。</p></div>
+      <div class="news-card"><div class="news-date">2024</div><h4>商周深度報導</h4><p>「旭聯如何花 28 年練兵，轉型成 AI 數位教育龍頭？」</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CULTURE ====== -->
+<section class="section" id="culture">
+  <div class="container">
+    <div class="sec-head fi">
+      <div class="sec-label">CHAPTER 09</div>
+      <h2>企業文化與工作環境</h2>
+      <p class="sub">核心價值觀：創新、敏捷與感恩</p>
+    </div>
+    <div class="prose fi">
+      <p>願景是透過數位科技驅動人才發展，成為優質教育科技生態系的領導者。面試趣評分 3.7/5，面試難度「低」。員工評價提到辦公室「乾淨明亮」、「部門分工嚴謹」、「福利不差」。面試流程包括筆試、適性測驗、性格測驗及主管面談。研發團隊分布台北/台南/高雄三地，主要透過 104、Yourator、政大職涯平台招募。</p>
+    </div>
+    <div class="fi" style="margin-top:28px">
+      <h3 style="text-align:center;font-size:15px;font-weight:700;margin-bottom:16px">工作氛圍關鍵字</h3>
+      <div class="tag-cloud">
+        <span class="tag hl lg">創新</span>
+        <span class="tag">敏捷</span>
+        <span class="tag hl lg">感恩</span>
+        <span class="tag">教育科技</span>
+        <span class="tag hl">乾淨明亮</span>
+        <span class="tag">部門分工嚴謹</span>
+        <span class="tag hl lg">AI 轉型</span>
+        <span class="tag">福利不差</span>
+        <span class="tag hl">三地辦公</span>
+        <span class="tag lg">數位學習</span>
+        <span class="tag">穩定經營</span>
+        <span class="tag hl">面試難度低</span>
+        <span class="tag">人才發展</span>
+        <span class="tag hl">近 30 年歷史</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== INTERVIEW PREP ====== -->
+<section class="section sec-white" id="interview">
+  <div class="container">
+    <div class="sec-head fi">
+      <div class="sec-label">CHAPTER 10</div>
+      <h2>面試準備重點</h2>
+      <p class="sub">從各章節提煉的面試提問方向 — 逐條確認已準備</p>
+    </div>
+    <div class="checklist fi">
+      <div class="ck-sec">
+        <h4>&#128218; 公司沿革</h4>
+        <label class="ck-item"><input type="checkbox"> 旭聯從社交平台轉型教育科技近 25 年，如何看待 AI 浪潮下的下一個十年戰略？</label>
+        <label class="ck-item"><input type="checkbox"> 從網路同學會到 eHRD 領導品牌，最關鍵的決策是什麼？</label>
+        <label class="ck-item"><input type="checkbox"> 成立近 30 年，組織內部如何保持創業精神與創新活力？</label>
+      </div>
+      <div class="ck-sec">
+        <h4>&#129302; 產品與服務</h4>
+        <label class="ck-item"><input type="checkbox"> Boss View 搶攻中小企業市場，對專案管理工作模式帶來哪些改變？</label>
+        <label class="ck-item"><input type="checkbox"> X.UMI 從構想到落地，專案管理扮演什麼角色？</label>
+        <label class="ck-item"><input type="checkbox"> 六大 AI 平台同時推進，如何做資源分配與優先序？</label>
+      </div>
+      <div class="ck-sec">
+        <h4>&#127919; 市場與競品</h4>
+        <label class="ck-item"><input type="checkbox"> 中小企業與 K-12 市場拓展進度如何？新市場的 PM 角色有何不同？</label>
+        <label class="ck-item"><input type="checkbox"> 面對 TibaMe、Hahow 等新創價格競爭，如何維持差異化？</label>
+        <label class="ck-item"><input type="checkbox"> 國際 LMS（Cornerstone、SAP SuccessFactors）的威脅如何應對？</label>
+      </div>
+      <div class="ck-sec">
+        <h4>&#128176; 財務與模式</h4>
+        <label class="ck-item"><input type="checkbox"> 從專案制轉向訂閱制，對營收結構和專案管理有什麼影響？</label>
+        <label class="ck-item"><input type="checkbox"> 訂閱制對 Customer Success 要求更高，如何因應？</label>
+      </div>
+      <div class="ck-sec">
+        <h4>&#127760; 近期動態</h4>
+        <label class="ck-item"><input type="checkbox"> 六大 AI 平台上線後市場反應？Boss View 推進中的 PM 角色？</label>
+        <label class="ck-item"><input type="checkbox"> ATD 國際年會收穫？對國際化策略的啟發？</label>
+        <label class="ck-item"><input type="checkbox"> 東南亞與日韓市場的機會和挑戰？</label>
+      </div>
+      <div class="ck-sec">
+        <h4>&#128100; 實習相關</h4>
+        <label class="ck-item"><input type="checkbox"> PM 實習生日常工作內容？實習期間的學習成長機會？</label>
+        <label class="ck-item"><input type="checkbox"> 實習生參與哪些類型專案（政府標案/企業客戶/產品開發）？</label>
+        <label class="ck-item"><input type="checkbox"> 準備：「如果我是旭聯的 PM，如何運用 AI 提升專案管理效率」</label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== SOURCES ====== -->
+<section class="section sec-alt" id="sources">
+  <div class="container">
+    <div class="sec-head fi">
+      <div class="sec-label">CHAPTER 11</div>
+      <h2>資料來源</h2>
+    </div>
+    <div class="fi">
+      <div class="src-sec">
+        <h4>公司官方</h4>
+        <div class="src-item"><a href="https://www.sun.net.tw/" target="_blank">旭聯科技官網</a> — 2026/04/13</div>
+        <div class="src-item"><a href="https://www.sun.net.tw/about-sunnet/" target="_blank">公司組織頁面</a> — 2026/04/13</div>
+        <div class="src-item"><a href="https://www.sun.net.tw/en/ehrd/" target="_blank">eHRD 產品頁（英文）</a> — 2026/04/13</div>
+        <div class="src-item"><a href="https://tw.linkedin.com/company/twsunnet" target="_blank">LinkedIn</a> / <a href="https://www.facebook.com/twsunnet/" target="_blank">Facebook</a> — 2026/04/13</div>
+      </div>
+      <div class="src-sec">
+        <h4>媒體報導</h4>
+        <div class="src-item"><a href="https://www.businessweekly.com.tw/mit-u/indep/1005017" target="_blank">商周 — 旭聯如何花 28 年轉型 AI 教育龍頭</a> — 2026/04/13</div>
+        <div class="src-item"><a href="https://www.businessweekly.com.tw/mit-u/indep/1005975" target="_blank">商周 — 學習系統變雲端訂閱制</a> — 2026/04/13</div>
+        <div class="src-item"><a href="https://money.udn.com/money/story/11799/9163454" target="_blank">經濟日報 — 六大 AI 雲端平台亮相</a> — 2026/04/13</div>
+        <div class="src-item"><a href="https://money.udn.com/money/story/5640/8318357" target="_blank">經濟日報 — X.UMI 發表</a> — 2026/04/13</div>
+        <div class="src-item"><a href="https://news.ebc.net.tw/news/living/450646" target="_blank">東森 — X.UMI 賦能智慧教育</a> — 2026/04/13</div>
+        <div class="src-item"><a href="https://www.technice.com.tw/issues/ai/198345/" target="_blank">TechNice — AI 解決企業七大痛點</a> — 2026/04/13</div>
+        <div class="src-item"><a href="https://www.technice.com.tw/issues/149057/" target="_blank">TechNice — X.UMI 快速生成授課內容</a> — 2026/04/13</div>
+        <div class="src-item"><a href="https://www.moneyweekly.com.tw/ArticleData/Info/Article/156510" target="_blank">理財周刊 — X.UMI 開創新紀元</a> — 2026/04/13</div>
+        <div class="src-item"><a href="https://money.udn.com/money/story/10860/7251732" target="_blank">經濟日報 — ATD 考察成果</a> / <a href="https://money.udn.com/money/story/122359/5773912" target="_blank">邁向 25 週年</a> — 2026/04/13</div>
+      </div>
+      <div class="src-sec">
+        <h4>招募與職場</h4>
+        <div class="src-item"><a href="https://www.104.com.tw/company/18kwuzq8" target="_blank">104 人力銀行</a> / <a href="https://www.yourator.co/companies/eHRD" target="_blank">Yourator</a> / <a href="https://cd.nccu.edu.tw/company/view/1335" target="_blank">政大職涯</a> — 2026/04/13</div>
+        <div class="src-item"><a href="https://interview.tw/c/5tB8" target="_blank">面試趣</a> / <a href="https://salary.tw/c/5tB8" target="_blank">比薪水</a> / <a href="https://reviews.104.com.tw/company/18kwuzq8/reviews" target="_blank">104 評論</a> — 2026/04/13</div>
+      </div>
+      <div class="src-sec">
+        <h4>競品與產業</h4>
+        <div class="src-item"><a href="https://business.tibame.com/" target="_blank">TibaMe for Business</a> / <a href="https://www.gss.com.tw/" target="_blank">叡揚資訊</a> / <a href="https://www.pcschool.com.tw/" target="_blank">巨匠電腦</a> / <a href="https://training.104.com.tw/" target="_blank">104 學習平台</a> — 2026/04/13</div>
+        <div class="src-item"><a href="https://pcc.mlwmlw.org/merchants/97042940" target="_blank">政府標案</a> / <a href="https://www.sunnet-cyber.com/" target="_blank">旭聯資安</a> / <a href="https://digi.cisa.tw/expo-detail1-0-46.htm" target="_blank">數位應用週</a> — 2026/04/13</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer><p>旭聯科技 SUNNET 企業研究報告 — 僅供面試準備 — 2026.04.13</p></footer>
+
+<!-- ====== JAVASCRIPT ====== -->
+<script>
+/* ── Scroll Progress Bar ── */
+const scrollBar = document.getElementById('scrollProgress');
+function updateProgress() {
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  scrollBar.style.width = (window.scrollY / h * 100) + '%';
+}
+
+/* ── Navbar: Scroll shadow + Active section (scroll spy) ── */
+const navbar = document.getElementById('navbar');
+const secs = document.querySelectorAll('section[id]');
+const navAs = document.querySelectorAll('.nav-links a');
+const navMap = {};
+navAs.forEach(a => { navMap[a.getAttribute('data-sec')] = a; });
+
+function updateNav() {
+  navbar.classList.toggle('scrolled', window.scrollY > 10);
+  let cur = '';
+  secs.forEach(s => { if (window.scrollY >= s.offsetTop - 140) cur = s.id; });
+  navAs.forEach(a => a.classList.remove('active'));
+  if (navMap[cur]) navMap[cur].classList.add('active');
+}
+
+/* ── Throttled scroll handler for performance ── */
+let ticking = false;
+window.addEventListener('scroll', () => {
+  if (!ticking) {
+    requestAnimationFrame(() => { updateProgress(); updateNav(); ticking = false; });
+    ticking = true;
+  }
+}, { passive: true });
+updateNav(); updateProgress();
+
+/* ── Hamburger ── */
+const ham = document.getElementById('hamburger');
+const mob = document.getElementById('mobileMenu');
+ham.addEventListener('click', () => { ham.classList.toggle('open'); mob.classList.toggle('open'); });
+mob.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { ham.classList.remove('open'); mob.classList.remove('open'); }));
+
+/* ── Fade-In on Scroll (IntersectionObserver) ── */
+const fiObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.fi,.tl-item').forEach(el => fiObs.observe(el));
+
+/* ── Charts ── */
+const cFont = { family: "'Noto Sans TC','Inter',sans-serif" };
+
+/* Quadrant / Scatter */
+new Chart(document.getElementById('quadrantChart'), {
+  type: 'scatter',
+  data: {
+    datasets: [
+      { label:'旭聯科技', data:[{x:-0.7,y:0.6}], backgroundColor:'#E8541A', pointRadius:16, pointHoverRadius:18 },
+      { label:'緯育 TibaMe', data:[{x:0.1,y:0.3}], backgroundColor:'#F59E0B', pointRadius:12, pointHoverRadius:14 },
+      { label:'叡揚資訊', data:[{x:-0.6,y:-0.1}], backgroundColor:'#6366F1', pointRadius:11, pointHoverRadius:13 },
+      { label:'巨匠電腦', data:[{x:0.6,y:-0.5}], backgroundColor:'#10B981', pointRadius:12, pointHoverRadius:14 },
+      { label:'104 企業大師', data:[{x:-0.2,y:-0.4}], backgroundColor:'#8B5CF6', pointRadius:11, pointHoverRadius:13 }
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales: {
+      x:{ min:-1,max:1, title:{display:true,text:'← 企業端 B2B　　　個人端 B2C →',font:{...cFont,size:12,weight:'bold'},color:'#999'}, grid:{color:'rgba(0,0,0,0.04)'}, ticks:{display:false}, border:{color:'#E8E8E5'} },
+      y:{ min:-1,max:1, title:{display:true,text:'← 傳統教學　　　AI 驅動 →',font:{...cFont,size:12,weight:'bold'},color:'#999'}, grid:{color:'rgba(0,0,0,0.04)'}, ticks:{display:false}, border:{color:'#E8E8E5'} }
+    },
+    plugins:{ legend:{ position:'bottom', labels:{usePointStyle:true,padding:16,font:{...cFont,size:12}} }, tooltip:{callbacks:{label:c=>c.dataset.label}} }
+  }
+});
+
+/* Radar */
+new Chart(document.getElementById('radarChart'), {
+  type: 'radar',
+  data: {
+    labels:['eHRD 完整度','AI 深度','市場規模','客製彈性','品牌知名度','國際化','價格力'],
+    datasets: [
+      { label:'旭聯科技', data:[95,85,80,90,65,55,60], backgroundColor:'rgba(232,84,26,0.12)', borderColor:'#E8541A', borderWidth:2, pointBackgroundColor:'#E8541A' },
+      { label:'緯育 TibaMe', data:[50,70,70,50,75,40,70], backgroundColor:'rgba(245,158,11,0.08)', borderColor:'#F59E0B', borderWidth:2, pointBackgroundColor:'#F59E0B' },
+      { label:'104 企業大師', data:[40,30,85,30,90,20,95], backgroundColor:'rgba(139,92,246,0.08)', borderColor:'#8B5CF6', borderWidth:2, pointBackgroundColor:'#8B5CF6' }
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{ r:{ beginAtZero:true,max:100, grid:{color:'rgba(0,0,0,0.05)'}, angleLines:{color:'rgba(0,0,0,0.05)'}, pointLabels:{font:{...cFont,size:11,weight:'500'},color:'#1A1A1A'}, ticks:{display:false} } },
+    plugins:{ legend:{position:'bottom',labels:{usePointStyle:true,padding:14,font:{...cFont,size:12}}} }
+  }
+});
+
+/* Horizontal Bar */
+new Chart(document.getElementById('barChart'), {
+  type: 'bar',
+  data: {
+    labels:['旭聯科技','緯育 TibaMe','叡揚資訊','巨匠電腦','104 企業大師'],
+    datasets: [
+      { label:'AI 整合核心產品', data:[90,65,60,25,15], backgroundColor:'#E8541A', borderRadius:4 },
+      { label:'AI 教學/課程', data:[60,80,40,75,20], backgroundColor:'#F59E0B', borderRadius:4 }
+    ]
+  },
+  options: {
+    indexAxis:'y', responsive:true, maintainAspectRatio:false,
+    scales:{ x:{beginAtZero:true,max:100,grid:{color:'rgba(0,0,0,0.03)'},ticks:{font:{...cFont,size:11}},title:{display:true,text:'程度 0–100',font:{...cFont,size:11},color:'#999'}}, y:{grid:{display:false},ticks:{font:{...cFont,size:11,weight:'500'}}} },
+    plugins:{ legend:{position:'bottom',labels:{usePointStyle:true,padding:14,font:{...cFont,size:12}}} }
+  }
+});
+
+/* Revenue Trend */
+new Chart(document.getElementById('revenueChart'), {
+  type: 'line',
+  data: {
+    labels:['2020','2021','2022','2023','2024','2025','2026(E)'],
+    datasets: [
+      { label:'專案建置收入', data:[70,68,65,60,55,45,38], borderColor:'#E8E8E5', backgroundColor:'rgba(229,229,229,0.15)', fill:true, tension:0.4, borderWidth:2, pointRadius:4, pointBackgroundColor:'#999' },
+      { label:'SaaS 訂閱收入', data:[5,8,12,18,28,42,55], borderColor:'#E8541A', backgroundColor:'rgba(232,84,26,0.08)', fill:true, tension:0.4, borderWidth:2, pointRadius:4, pointBackgroundColor:'#E8541A' }
+    ]
+  },
+  options: {
+    responsive:true, maintainAspectRatio:false,
+    scales:{ x:{grid:{color:'rgba(0,0,0,0.03)'},ticks:{font:{...cFont,size:11}}}, y:{beginAtZero:true,grid:{color:'rgba(0,0,0,0.03)'},ticks:{font:{...cFont,size:11},callback:v=>v+'%'},title:{display:true,text:'營收佔比 %',font:{...cFont,size:11},color:'#999'}} },
+    plugins:{ legend:{position:'bottom',labels:{usePointStyle:true,padding:14,font:{...cFont,size:12}}} }
+  }
+});
+</script>
+</body>
+</html>
